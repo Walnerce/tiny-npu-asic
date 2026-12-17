@@ -1,0 +1,37 @@
+name: RTL Lint & cocotb Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Verilator & Python dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator
+          pip install numpy cocotb pytest
+
+      - name: Phase 1 — Golden Model Self-Tests
+        run: make golden
+
+      - name: Phase 2 — Verilator Lint (N=4 and N=8)
+        run: |
+          make lint N=4
+          make lint N=8
+
+      - name: Phase 2 — cocotb Systolic Array Verification (N=4)
+        run: make N=4
+
+      - name: Phase 2 — cocotb Systolic Array Verification (N=8)
+        run: make clean-all && make N=8

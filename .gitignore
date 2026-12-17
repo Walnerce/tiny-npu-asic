@@ -1,0 +1,23 @@
+# Simulation & build artifacts
+sim_build/
+results.xml
+*.vcd
+*.fst
+*.ghw
+obj_dir/
+
+# Python & PyTorch
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+data/
+export/
+
+# OpenLane / LibreLane runs
+openlane/runs/
+runs/
+
+# macOS / Editors
+.DS_Store
+.vscode/
